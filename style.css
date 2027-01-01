@@ -1,0 +1,52 @@
+:root {
+  --bg: #ffffff; --bg2: #efeff4; --card: #ffffff; --text: #000000; --hint: #8e8e93; --link: #2481cc;
+  --btn: #2481cc; --btn-text: #ffffff; --danger: #e53935; --head: #6d6d72; --accent: #2481cc;
+  color-scheme: light dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg2); color: var(--text); font: 15px/1.35 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; padding-bottom: 84px; }
+header { padding: 16px 16px 4px; }
+h1 { font-size: 20px; margin: 0 0 2px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .02em; color: var(--head); font-weight: 600; margin: 18px 16px 6px; }
+h3 { font-size: 13px; color: var(--head); font-weight: 600; margin: 12px 16px 6px; }
+.hint { color: var(--hint); font-size: 13px; }
+.note { color: var(--hint); font-size: 12.5px; margin: 6px 16px 0; }
+.card { background: var(--card); border-radius: 12px; margin: 0 12px; padding: 4px 0; overflow: hidden; }
+.list .item, .row { display: flex; align-items: center; gap: 10px; padding: 9px 14px; min-height: 44px; }
+.list .item + .item, .row + .row { border-top: 0.5px solid color-mix(in srgb, var(--hint) 30%, transparent); }
+.row-text { flex: 1; min-width: 0; }
+.icon { width: 22px; text-align: center; }
+.empty { padding: 12px 14px; color: var(--hint); }
+button { font: inherit; cursor: pointer; }
+.remove { background: none; border: 0; color: var(--danger); font-size: 17px; padding: 6px 8px; }
+input, select { font: inherit; color: var(--text); background: var(--bg2); border: 0; border-radius: 10px; padding: 9px 11px; }
+select { max-width: 52%; }
+input[type=search], .add input, .add select { width: calc(100% - 24px); margin: 6px 12px; max-width: none; display: block; }
+.results { display: flex; flex-direction: column; }
+.result { display: flex; justify-content: space-between; gap: 8px; text-align: left; background: none; border: 0; color: var(--text); padding: 9px 14px; border-top: 0.5px solid color-mix(in srgb, var(--hint) 30%, transparent); }
+.result .hint { text-align: right; }
+.link { background: none; border: 0; color: var(--link); padding: 11px 14px; width: 100%; text-align: left; }
+.add { padding: 4px 0 8px; border-top: 0.5px solid color-mix(in srgb, var(--hint) 30%, transparent); }
+.add .hint { margin: 2px 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 12px; }
+.chip { background: var(--bg2); color: var(--text); border: 0; border-radius: 14px; padding: 5px 10px; font-size: 13px; }
+.buttons { display: flex; justify-content: flex-end; gap: 8px; margin: 8px 12px 0; }
+.small { background: var(--btn); color: var(--btn-text); border: 0; border-radius: 9px; padding: 8px 14px; }
+.small.ghost { background: none; color: var(--link); }
+.small:disabled, .primary:disabled { opacity: .45; cursor: default; }
+.switch { position: relative; width: 46px; height: 28px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span { position: absolute; inset: 0; background: color-mix(in srgb, var(--hint) 45%, transparent); border-radius: 14px; transition: .2s; }
+.switch span::before { content: ""; position: absolute; width: 24px; height: 24px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: .2s; }
+.switch input:checked + span { background: var(--btn); }
+.switch input:checked + span::before { transform: translateX(18px); }
+footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--bg2); }
+.primary { width: 100%; background: var(--btn); color: var(--btn-text); border: 0; border-radius: 12px; padding: 13px; font-weight: 600; }
+.banner { margin: 24px 12px; padding: 18px 16px; background: var(--card); border-radius: 12px; text-align: center; }
+.banner p { margin: 0 0 14px; }
+.tabs { position: sticky; top: 0; z-index: 2; display: flex; gap: 4px; margin: 4px 12px 0; padding: 3px; background: color-mix(in srgb, var(--hint) 22%, var(--bg2)); border-radius: 11px; }
+.tab { flex: 1; position: relative; background: none; border: 0; color: var(--text); padding: 8px 4px; border-radius: 9px; font-size: 14px; }
+.tab.on { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.dot { display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--btn); vertical-align: middle; }
+.picked { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 4px 2px 14px; }
+.add > .hint { margin: 4px 14px; }
